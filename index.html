@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHMAD — Luxury Clothing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+body{background:#0d0d0f;color:#fff;overflow-x:hidden}
+.side{position:fixed;left:0;top:0;width:74px;height:100vh;background:#151517;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;z-index:10}
+.side button{background:none;border:0;color:#888;font-size:22px;cursor:pointer;transition:.3s}
+.side button.active,.side button:hover{color:#e8b4b8;transform:scale(1.25)}
+main{margin-left:74px;padding:38px 22px;animation:fade 1s}
+@keyframes fade{from{opacity:0;transform:translateY(25px)}to{opacity:1}}
+.logo{letter-spacing:8px;color:#e8b4b8;font-size:30px;font-weight:800}
+.sub{letter-spacing:5px;color:#aaa;margin:6px 0 26px;font-size:12px}
+h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.05}
+h1 i{color:#e8b4b8}
+p{color:#bbb;margin:18px 0;line-height:1.6;max-width:520px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.tabs button{padding:13px 20px;border-radius:30px;border:1px solid #333;background:#1a1a1d;color:#fff;font-weight:700;cursor:pointer;transition:.3s}
+.tabs button.active{background:#e8b4b8;color:#111;border-color:#e8b4b8;transform:translateY(-3px)}
+.layout{display:grid;grid-template-columns:1fr;gap:24px}
+.stage{background:radial-gradient(circle at 50% 30%,#2a2024,#141416 70%);border:1px solid #2b2b2e;border-radius:28px;padding:20px;text-align:center;position:relative;overflow:hidden}
+.stage:before{content:"AHMAD";position:absolute;inset:auto 0 12px;font-size:64px;font-weight:800;letter-spacing:10px;color:#ffffff10}
+#mannequin{height:430px;filter:drop-shadow(0 25px 25px #000);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#top,#bottom,#hood{transition:fill .5s}
+.pop{animation:pop .45s}
+@keyframes pop{50%{transform:scale(1.04)}}
+.combo{color:#e8b4b8;font-weight:700;margin-top:8px;position:relative}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#17171a;border:1px solid #2a2a2e;border-radius:20px;padding:16px;cursor:pointer;transition:.3s;animation:fade .6s}
+.card:hover,.card.selected{border-color:#e8b4b8;transform:translateY(-5px)}
+.swatch{height:86px;border-radius:14px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;font-size:42px}
+.price{color:#e8b4b8;font-weight:800;margin-top:5px}
+.wa{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;text-decoration:none;padding:15px 20px;border-radius:30px;font-weight:800;box-shadow:0 10px 30px #000;z-index:20;animation:float 2s infinite}
+.order{display:inline-block;background:#e8b4b8;color:#111;text-decoration:none;padding:15px 26px;border-radius:30px;font-weight:800;margin-top:18px}
+@media(min-width:850px){.layout{grid-template-columns:420px 1fr}h1{font-size:72px}}
+</style>
+</head>
+<body>
+
+<nav class="side">
+<button class="active">⌂</button><button>✦</button><button>▦</button><button>♡</button>
+</nav>
+
+<main>
+<div class="logo">AHMAD</div>
+<div class="sub">LUXURY CLOTHING STUDIO</div>
+
+<h1>Wear it,<br><i>your way.</i></h1>
+<p>Tap any shirt, pant, hoodie or trouser and watch it appear on the model. Build your own combination, then order on WhatsApp.</p>
+
+<div class="tabs">
+<button data-cat="shirts" class="active">👔 Shirts</button>
+<button data-cat="pants">👖 Pants</button>
+<button data-cat="hoodies">🧥 Hoodies</button>
+<button data-cat="trousers">👖 Trousers</button>
+</div>
+
+<div class="layout">
+<section class="stage">
+<svg id="mannequin" viewBox="0 0 220 430">
+<circle cx="110" cy="42" r="27" fill="#d9b08c"/>
+<rect x="100" y="64" width="20" height="22" rx="7" fill="#c99b72"/>
+<path id="hood" d="M72 92 Q110 55 148 92 L138 112 Q110 88 82 112 Z" fill="transparent"/>
+<path d="M58 105 L28 205 L52 214 L68 150 Z" fill="#d9b08c"/>
+<path d="M162 105 L192 205 L168 214 L152 150 Z" fill="#d9b08c"/>
+<path id="top" d="M68 88 Q110 72 152 88 L166 145 L146 152 L146 218 L74 218 L74 152 L54 145 Z" fill="#f5f0e8"/>
+<path id="bottom" d="M74 218 L146 218 L154 390 L122 390 L110 270 L98 390 L66 390 Z" fill="#22252d"/>
+<ellipse cx="82" cy="402" rx="22" ry="9" fill="#eee"/>
+<ellipse cx="138" cy="402" rx="22" ry="9" fill="#eee"/>
+</svg>
+<div class="combo" id="combo">White Oxford Shirt + Midnight Pant</div>
+<a class="order" id="order" target="_blank" href="https://wa.me/923019485263?text=Assalamualaikum%20Ahmad,%20I%20want%20to%20order%20this%20combination">Order This Look →</a>
+</section>
+
+<section class="grid" id="grid"></section>
+</div>
+</main>
+
+<a class="wa" target="_blank" href="https://wa.me/923019485263?text=Assalamualaikum%20Ahmad,%20I%20want%20to%20order%20clothing">💬 WhatsApp</a>
+
+<script>
+const data={
+shirts:[
+["White Oxford Shirt",49,"#f5f0e8","👔"],["Black Premium Shirt",55,"#17171a","👔"],
+["Rose Pink Shirt",52,"#e8b4b8","👔"],["Sky Blue Shirt",48,"#7fb3d5","👔"]],
+pants:[
+["Midnight Pant",59,"#22252d","👖"],["Classic Blue Jean",65,"#2e5f8a","👖"],
+["Beige Chino Pant",57,"#c9b18c","👖"],["Olive Cargo Pant",62,"#5b6236","👖"]],
+hoodies:[
+["Black Hoodie",69,"#17171a","🧥"],["Cream Hoodie",72,"#efe3cf","🧥"],
+["Maroon Hoodie",70,"#6e1423","🧥"],["Grey Hoodie",66,"#8a8f98","🧥"]],
+trousers:[
+["Formal Black Trouser",58,"#111114","👖"],["Navy Trouser",56,"#1d2b53","👖"],
+["Stone Trouser",54,"#b8ab96","👖"],["Brown Trouser",55,"#6b4632","👖"]]
+};
+let topName="White Oxford Shirt",bottomName="Midnight Pant",cat="shirts";
+const grid=document.getElementById("grid");
+
+function update(){
+document.getElementById("combo").textContent=topName+" + "+bottomName;
+document.getElementById("order").href="https://wa.me/923019485263?text="+encodeURIComponent("Assalamualaikum Ahmad, I want to order: "+topName+" + "+bottomName);
+const m=document.getElementById("mannequin");m.classList.remove("pop");void m.offsetWidth;m.classList.add("pop");
+}
+function render(){
+grid.innerHTML=data[cat].map(x=>`
+<div class="card" onclick="pick(this,'${x[0]}','${x[2]}')">
+<div class="swatch" style="background:${x[2]}">${x[3]}</div>
+<b>${x[0]}</b><div class="price">$${x[1]}.00</div>
+<small style="color:#999">Tap to try on model</small></div>`).join("");
+}
+function pick(el,name,color){
+document.querySelectorAll(".card").forEach(c=>c.classList.remove("selected"));
+el.classList.add("selected");
+if(cat==="shirts"||cat==="hoodies"){
+document.getElementById("top").setAttribute("fill",color);topName=name;
+document.getElementById("hood").setAttribute("fill",cat==="hoodies"?color:"transparent");
+}else{
+document.getElementById("bottom").setAttribute("fill",color);bottomName=name;
+}
+update();
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");cat=b.dataset.cat;render();
+});
+render();update();
+</script>
+</body>
+</html>
