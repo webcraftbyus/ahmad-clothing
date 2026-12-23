@@ -15,7 +15,7 @@ nav a{color:#fff;text-decoration:none;font-weight:bold}
 .hero h1 span{color:#d4af37}
 @keyframes up{from{opacity:0;transform:translateY(55px)}to{opacity:1;transform:none}}
 .move{overflow:hidden;background:#151515;padding:20px 0}
-.track{display:flex;gap:18px;width:max-content;animation:move 26s linear infinite}
+.track{display:flex;gap:18px;width:max-content;animation:move 24s linear infinite}
 @keyframes move{to{transform:translateX(-50%)}}
 .star{width:190px;background:#1d1d1d;border-radius:18px;overflow:hidden;flex-shrink:0;cursor:pointer}
 .star img{width:100%;height:210px;object-fit:cover;display:block}
@@ -26,15 +26,10 @@ nav a{color:#fff;text-decoration:none;font-weight:bold}
 .buttons button.active{background:#d4af37;color:#000}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .card{background:#191919;border-radius:20px;overflow:hidden;animation:up .6s both}
-.card img{width:100%;height:310px;object-fit:cover;display:block;background:#222}
+.card img{width:100%;height:310px;object-fit:cover;display:block}
 .card div{padding:18px}.price{color:#d4af37;font-size:21px;font-weight:bold;margin:8px 0 14px}
 .select{width:100%;border:0;background:#d4af37;padding:13px;border-radius:12px;font-weight:bold;cursor:pointer}
 .box{background:#161616;border:1px solid #333;border-radius:24px;padding:28px}
-.dressWrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-@media(max-width:750px){.dressWrap{grid-template-columns:1fr}}
-.personBox{background:radial-gradient(circle at center,#333,#111 70%);border-radius:22px;text-align:center;padding:20px}
-.personBox svg{width:min(320px,85vw);height:auto;filter:drop-shadow(0 20px 25px rgba(0,0,0,.6))}
-#topCloth,#bottomCloth,#outerCloth{transition:fill .5s}
 label{font-weight:bold;color:#d4af37}
 select,input{width:100%;padding:15px;margin:9px 0 18px;border-radius:12px;border:1px solid #444;background:#0f0f0f;color:#fff;font-size:16px}
 .order{width:100%;border:0;background:#25D366;color:#fff;padding:16px;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer}
@@ -53,39 +48,6 @@ footer{text-align:center;padding:30px;color:#aaa}
 <div class="grid" id="grid"></div>
 </section>
 
-<section class="section"><div class="box">
-<h2 style="font-size:38px;margin-bottom:25px">👤 Insaan Par Apni Dressing Karen</h2>
-<div class="dressWrap">
-<div class="personBox">
-<svg viewBox="0 0 300 520">
-<circle cx="150" cy="55" r="38" fill="#c68642"/>
-<path d="M112 48 Q150 5 188 48 L188 35 Q150 0 112 35Z" fill="#111"/>
-<rect x="135" y="88" width="30" height="28" fill="#c68642"/>
-<!-- Jacket / Hoodie outer -->
-<path id="outerCloth" d="M82 118 L118 105 L118 285 L72 285 L58 150Z M218 118 L182 105 L182 285 L228 285 L242 150Z" fill="#6b3f22"/>
-<!-- Shirt / T-Shirt -->
-<path id="topCloth" d="M105 108 L150 128 L195 108 L225 145 L195 165 L195 285 L105 285 L105 165 L75 145Z" fill="#ffffff"/>
-<path d="M150 128 L150 285" stroke="rgba(0,0,0,.25)" stroke-width="4"/>
-<circle cx="150" cy="165" r="4" fill="#333"/><circle cx="150" cy="200" r="4" fill="#333"/><circle cx="150" cy="235" r="4" fill="#333"/>
-<!-- Arms -->
-<path d="M72 150 L48 300 L76 308 L92 190Z" fill="#c68642"/>
-<path d="M228 150 L252 300 L224 308 L208 190Z" fill="#c68642"/>
-<!-- Pant -->
-<path id="bottomCloth" d="M105 285 L195 285 L205 470 L165 470 L150 350 L135 470 L95 470Z" fill="#2456a6"/>
-<ellipse cx="112" cy="485" rx="34" ry="13" fill="#111"/>
-<ellipse cx="188" cy="485" rx="34" ry="13" fill="#111"/>
-</svg>
-<p id="lookName" style="color:#d4af37;font-weight:bold;line-height:1.7"></p>
-</div>
-<div>
-<label>Shirt / T-Shirt Select Karen</label><select id="dressTop" onchange="changeDress()"></select>
-<label>Pant / Trouser Select Karen</label><select id="dressBottom" onchange="changeDress()"></select>
-<label>Jacket / Hoodie Select Karen</label><select id="dressOuter" onchange="changeDress()"></select>
-<p style="color:#ccc;line-height:1.7">Jo select karoge, wohi color aur dressing sath walay insaan par lagti jayegi.</p>
-</div>
-</div>
-</div></section>
-
 <section class="section"><div class="box" id="dashboard">
 <h2 style="font-size:38px;margin-bottom:25px">Order Dashboard</h2>
 <label>Select Product</label><select id="product" onchange="setPrice()"></select>
@@ -99,48 +61,34 @@ footer{text-align:center;padding:30px;color:#aaa}
 <a class="whatsapp" href="https://wa.me/923019485263" target="_blank">✆</a>
 
 <script>
-const fallback="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800";
 const img=id=>`https://images.unsplash.com/${id}?w=800`;
-/* name, price, pic, color jo insaan par lagega */
 const data={
 "Shirt":[
-["White Dress Shirt",3499,"photo-1596755094514-f87e34085b2c","#ffffff"],
-["Blue Dress Shirt",3599,"photo-1602810318383-e386cc2a3ccf","#2456a6"],
-["Black Dress Shirt",3699,"photo-1620012253295-c15cc3e65df4","#151515"],
-["Check Dress Shirt",3799,"photo-1598033129183-c4f50c736f10","#8a3324"],
-["Polo Shirt",3399,"photo-1562157873-818bc0726f68","#d4af37"],
-["Striped Shirt",3899,"photo-1589310243389-96a5483213a8","#7fb3d5"]],
+["White Dress Shirt",3499,"photo-1596755094514-f87e34085b2c"],
+["Blue Dress Shirt",3599,"photo-1602810318383-e386cc2a3ccf"],
+["Check Dress Shirt",3799,"photo-1598033129183-c4f50c736f10"],
+["Polo Shirt",3399,"photo-1562157873-818bc0726f68"]],
 "T-Shirt":[
-["White T-Shirt",1999,"photo-1521572163474-6864f9cf17ab","#ffffff"],
-["Black T-Shirt",2099,"photo-1503341504253-dff4815485f1","#151515"],
-["Grey T-Shirt",2199,"photo-1576566588028-4147f3842f27","#808080"],
-["Red T-Shirt",2299,"photo-1583743814966-8936f5b7be1a","#c0392b"],
-["Printed T-Shirt",2499,"photo-1618354691373-d851c5c3a990","#7d3c98"],
-["Olive T-Shirt",2399,"photo-1622445275576-721325763eda","#556b2f"]],
+["White T-Shirt",1999,"photo-1521572163474-6864f9cf17ab"],
+["Black T-Shirt",2099,"photo-1503341504253-dff4815485f1"],
+["Grey T-Shirt",2199,"photo-1576566588028-4147f3842f27"],
+["Red T-Shirt",2299,"photo-1583743814966-8936f5b7be1a"]],
 "Jacket":[
-["Brown Leather Jacket",8999,"photo-1551028719-00167b16eac5","#6b3f22"],
-["Black Jacket",7999,"photo-1591047139829-d91aecb6caea","#151515"],
-["Blue Denim Jacket",5999,"photo-1520975954732-35dd22299614","#2456a6"],
-["Winter Jacket",8499,"photo-1544923246-77307dd654cb","#34495e"],
-["Formal Jacket",9999,"photo-1594938298603-c8148c4dae35","#1b2631"],
-["Casual Jacket",6999,"photo-1544022613-e87ca75a784a","#935116"]],
+["Brown Leather Jacket",8999,"photo-1551028719-00167b16eac5"],
+["Black Jacket",7999,"photo-1591047139829-d91aecb6caea"],
+["Blue Denim Jacket",5999,"photo-1520975954732-35dd22299614"]],
 "Hoodies":[
-["White Hoodie",3999,"photo-1556821840-3a63f95609a7","#ffffff"],
-["Black Hoodie",4199,"photo-1578681994506-b8f463449011","#151515"],
-["Grey Hoodie",3899,"photo-1509942774463-acf339cf87d5","#808080"],
-["Brown Hoodie",4399,"photo-1611312449408-fcece27cdbb7","#6b3f22"],
-["Printed Hoodie",4599,"photo-1620799140408-edc6dcb6d633","#7d3c98"],
-["Casual Hoodie",3799,"photo-1564557287817-3785e38ec1f5","#2874a6"]],
+["White Hoodie",3999,"photo-1556821840-3a63f95609a7"],
+["Black Hoodie",4199,"photo-1578681994506-b8f463449011"],
+["Brown Hoodie",4399,"photo-1611312449408-fcece27cdbb7"]],
 "Pants":[
-["Blue Jeans Pant",3999,"photo-1542272604-787c3835535d","#2456a6"],
-["Black Pant",3799,"photo-1473966968600-fa801b869a1a","#151515"],
-["Brown Trouser",3599,"photo-1594633312681-425c7b97ccd1","#6b3f22"],
-["Grey Trouser",3499,"photo-1584865288642-42078afe6942","#808080"],
-["Light Blue Jeans",3899,"photo-1475178626620-a4d074967452","#7fb3d5"],
-["Dark Jeans Pant",4199,"photo-1541099649105-f69ad21f3246","#1b2a4a"]]
+["Blue Jeans Pant",3999,"photo-1542272604-787c3835535d"],
+["Black Pant",3799,"photo-1473966968600-fa801b869a1a"],
+["Brown Trouser",3599,"photo-1594633312681-425c7b97ccd1"],
+["Dark Jeans Pant",4199,"photo-1541099649105-f69ad21f3246"]]
 };
 let all=[];
-Object.entries(data).forEach(([cat,items])=>items.forEach(x=>all.push({cat,name:x[0],price:x[1],img:x[2],color:x[3]})));
+Object.entries(data).forEach(([cat,items])=>items.forEach(x=>all.push({cat,name:x[0],price:x[1],img:x[2]})));
 
 Object.keys(data).forEach((cat,i)=>{
  buttons.innerHTML+=`<button onclick="showCat('${cat}',this)" class="${i==0?'active':''}">${cat}</button>`;
@@ -151,47 +99,27 @@ function showCat(cat,btn){
  title.innerText=cat+' Collection';
  grid.innerHTML=data[cat].map((x,i)=>`
  <div class="card" style="animation-delay:${i*.1}s">
- <img src="${img(x[2])}" onerror="this.onerror=null;this.src='${fallback}'">
+ <img src="${img(x[2])}" onerror="this.closest('.card').remove()">
  <div><h3>${x[0]}</h3><p class="price">Rs. ${x[1].toLocaleString()}</p>
  <button class="select" onclick="choose('${x[0]}')">Select Product</button></div></div>`).join('');
 }
 track.innerHTML=[...all,...all].map(x=>`
 <div class="star" onclick="choose('${x.name}')">
-<img src="${img(x.img)}" onerror="this.onerror=null;this.src='${fallback}'">
+<img src="${img(x.img)}" onerror="this.closest('.star').remove()">
 <div>${x.name}<br><b>Rs. ${x.price.toLocaleString()}</b></div></div>`).join('');
 
 product.innerHTML=all.map(x=>`<option value="${x.name}" data-price="${x.price}">${x.cat} - ${x.name}</option>`).join('');
 function setPrice(){price.value='Rs. '+Number(product.options[product.selectedIndex].dataset.price).toLocaleString()}
 function choose(name){
  product.value=name;setPrice();
- let item=all.find(x=>x.name==name);
- if(['Shirt','T-Shirt'].includes(item.cat))dressTop.value=name;
- if(item.cat=='Pants')dressBottom.value=name;
- if(['Jacket','Hoodies'].includes(item.cat))dressOuter.value=name;
- changeDress();
  dashboard.scrollIntoView({behavior:'smooth'});
 }
-function fill(id,cats){
- document.getElementById(id).innerHTML=all.filter(x=>cats.includes(x.cat))
- .map(x=>`<option value="${x.name}">${x.name} - Rs. ${x.price.toLocaleString()}</option>`).join('');
-}
-fill('dressTop',['Shirt','T-Shirt']);fill('dressBottom',['Pants']);fill('dressOuter',['Jacket','Hoodies']);
-
-function changeDress(){
- let top=all.find(x=>x.name==dressTop.value);
- let bottom=all.find(x=>x.name==dressBottom.value);
- let outer=all.find(x=>x.name==dressOuter.value);
- topCloth.setAttribute('fill',top.color);
- bottomCloth.setAttribute('fill',bottom.color);
- outerCloth.setAttribute('fill',outer.color);
- lookName.innerText=top.name+' + '+bottom.name+' + '+outer.name;
-}
 function orderNow(){
- let text=`Assalamualaikum, mera naam ${name.value} hai. Mujhe ${product.value} (${price.value}) order karna hai. Mobile: ${mobile.value}. Meri dressing: ${lookName.innerText}`;
+ let text=`Assalamualaikum, mera naam ${name.value} hai. Mujhe ${product.value} (${price.value}) order karna hai. Mobile: ${mobile.value}`;
  window.open('https://wa.me/923019485263?text='+encodeURIComponent(text),'_blank');
 }
 showCat('Shirt',document.querySelector('.buttons button'));
-setPrice();changeDress();
+setPrice();
 </script>
 </body>
 </html>
