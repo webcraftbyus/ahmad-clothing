@@ -2,99 +2,182 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ahmad Clothing</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0b0b0b;color:#fff;overflow-x:hidden}
-nav{position:fixed;top:0;width:100%;padding:16px 6%;display:flex;justify-content:space-between;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);z-index:10}
-.logo{font-size:25px;font-weight:900}.logo span{color:#d4af37}
+nav{position:fixed;top:0;width:100%;z-index:20;padding:15px 6%;display:flex;justify-content:space-between;background:rgba(0,0,0,.85);backdrop-filter:blur(10px)}
+.logo{font-size:24px;font-weight:900}.logo span{color:#d4af37}
 nav a{color:#fff;text-decoration:none;font-weight:bold}
-.hero{min-height:92vh;display:flex;align-items:center;padding:110px 6% 50px;background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.25)),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600') center/cover}
-.word{display:inline-block;opacity:0;transform:translateY(60px) rotate(5deg);animation:wordIn .8s forwards}
-.hero h1{font-size:clamp(50px,10vw,110px);line-height:.95}
+.hero{min-height:88vh;display:flex;align-items:end;padding:100px 6% 55px;background:linear-gradient(transparent,rgba(0,0,0,.92)),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600') center/cover}
+.hero h1{font-size:clamp(48px,9vw,100px);line-height:.95;animation:up 1s both}
 .hero h1 span{color:#d4af37}
-@keyframes wordIn{to{opacity:1;transform:none}}
-.hero p{margin:22px 0;color:#ddd;font-size:19px;opacity:0;animation:wordIn .8s 1.2s forwards}
-.btn{display:inline-block;background:#d4af37;color:#000;padding:15px 32px;border-radius:40px;font-weight:bold;text-decoration:none;opacity:0;animation:wordIn .8s 1.5s forwards}
-.section{padding:70px 6%}
-.section h2{font-size:42px;margin-bottom:28px}
-.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-.folder{position:relative;height:280px;border-radius:22px;overflow:hidden;cursor:pointer;opacity:0;transform:translateY(50px);animation:wordIn .8s forwards}
-.folder:nth-child(2){animation-delay:.15s}.folder:nth-child(3){animation-delay:.3s}.folder:nth-child(4){animation-delay:.45s}.folder:nth-child(5){animation-delay:.6s}
-.folder img{width:100%;height:100%;object-fit:cover;transition:.6s}
-.folder:hover img{transform:scale(1.15) rotate(2deg)}
-.folder div{position:absolute;inset:auto 0 0;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.95))}
-.folder h3{font-size:27px}.folder p{color:#d4af37;font-weight:bold}
-#products{display:none}
-.back{background:#d4af37;border:0;padding:12px 24px;border-radius:30px;font-weight:bold;cursor:pointer;margin-bottom:25px}
+@keyframes up{from{opacity:0;transform:translateY(55px)}to{opacity:1;transform:none}}
+.move{overflow:hidden;background:#151515;padding:20px 0}
+.track{display:flex;gap:18px;width:max-content;animation:move 24s linear infinite}
+.move:hover .track{animation-play-state:paused}
+@keyframes move{to{transform:translateX(-50%)}}
+.star{width:190px;background:#1d1d1d;border-radius:18px;overflow:hidden;cursor:pointer;flex-shrink:0}
+.star img{width:100%;height:210px;object-fit:cover}
+.star div{padding:13px}.star b{color:#d4af37}
+.section{padding:60px 6%}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px;position:sticky;top:62px;z-index:15;background:#0b0b0b;padding:14px 0}
+.buttons button{border:2px solid #d4af37;background:transparent;color:#fff;padding:13px 24px;border-radius:35px;font-weight:bold;cursor:pointer;transition:.3s}
+.buttons button.active,.buttons button:hover{background:#d4af37;color:#000;transform:translateY(-3px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#191919;border-radius:20px;overflow:hidden;opacity:0;transform:translateY(45px) scale(.94);animation:wordIn .65s forwards;transition:.35s}
+.card{background:#191919;border-radius:20px;overflow:hidden;animation:up .65s both;transition:.35s}
 .card:hover{transform:translateY(-10px)}
-.card img{width:100%;height:300px;object-fit:cover;transition:.6s}
+.card img{width:100%;height:310px;object-fit:cover;transition:.6s}
 .card:hover img{transform:scale(1.12)}
-.card div{padding:18px}.price{color:#d4af37;font-size:21px;font-weight:bold;margin:7px 0 13px}
-.order{display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold}
-footer{text-align:center;padding:32px;color:#aaa}
-.whatsapp{position:fixed;right:20px;bottom:20px;width:64px;height:64px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:20;animation:pulse 1.6s infinite}
+.card div{padding:18px}.price{color:#d4af37;font-size:21px;font-weight:bold;margin:8px 0 14px}
+.select{width:100%;border:0;background:#d4af37;padding:13px;border-radius:12px;font-weight:bold;cursor:pointer}
+.dressing,.dashboard{background:#161616;border:1px solid #333;border-radius:24px;padding:28px}
+.dressing select,.dashboard select,.dashboard input{width:100%;padding:15px;margin:9px 0 18px;border-radius:12px;border:1px solid #444;background:#0f0f0f;color:#fff;font-size:16px}
+label{font-weight:bold;color:#d4af37}
+.order{width:100%;border:0;background:#25D366;color:#fff;padding:16px;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer}
+footer{text-align:center;padding:30px;color:#aaa}
+.whatsapp{position:fixed;right:20px;bottom:20px;width:64px;height:64px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:30;animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 22px rgba(37,211,102,0)}}
 </style>
 </head>
 <body>
 <nav><div class="logo">AHMAD <span>CLOTHING</span></div><a href="tel:+923019485263">+92 3019485263</a></nav>
 
-<section class="hero"><div>
-<h1><span class="word">WEAR</span> <span class="word" style="animation-delay:.25s">THE</span><br><span class="word" style="animation-delay:.5s;color:#d4af37">LEGEND</span></h1>
-<p>Premium Dress Shirts, T-Shirts, Pants, Trousers and Jackets.</p>
-<a class="btn" href="#folders">Open Collection</a>
-</div></section>
+<section class="hero"><h1>AHMAD<br><span>CLOTHING</span></h1></section>
 
-<section class="section" id="folders">
-<h2>Shop By Folder</h2>
-<div class="folders" id="folderBox"></div>
-</section>
+<div class="move"><div class="track" id="track"></div></div>
 
-<section class="section" id="products">
-<button class="back" onclick="showFolders()">← Back To Folders</button>
-<h2 id="title"></h2>
+<section class="section">
+<div class="buttons" id="buttons"></div>
+<h2 id="title" style="font-size:40px;margin-bottom:25px"></h2>
 <div class="grid" id="grid"></div>
 </section>
 
+<section class="section">
+<div class="dressing">
+<h2 style="margin-bottom:22px">👤 Apni Dressing Select Karen</h2>
+<label>Shirt / T-Shirt</label><select id="dressTop"></select>
+<label>Pant / Trouser</label><select id="dressBottom"></select>
+<label>Jacket / Hoodie</label><select id="dressOuter"></select>
+<p id="dressResult" style="color:#d4af37;font-weight:bold;line-height:1.7"></p>
+</div>
+</section>
+
+<section class="section">
+<div class="dashboard">
+<h2 style="font-size:38px;margin-bottom:25px">Order Dashboard</h2>
+<label>Select Product</label>
+<select id="product" onchange="setPrice()"></select>
+<label>Price</label>
+<input id="price" readonly>
+<label>Enter Name</label>
+<input id="name" placeholder="Enter Name">
+<label>Mobile</label>
+<input id="mobile" placeholder="">
+<button class="order" onclick="orderNow()">Order On WhatsApp</button>
+</div>
+</section>
+
 <footer>Ahmad Clothing | +92 3019485263</footer>
-<a class="whatsapp" href="https://wa.me/923019485263?text=Assalamualaikum,%20mujhe%20order%20karna%20hai" target="_blank">✆</a>
+<a class="whatsapp" href="https://wa.me/923019485263" target="_blank">✆</a>
 
 <script>
+const img=id=>`https://images.unsplash.com/${id}?w=800`;
 const data={
-"Dress Shirt":{price:3499,img:"photo-1596755094514-f87e34085b2c"},
-"T-Shirt":{price:2499,img:"photo-1521572163474-6864f9cf17ab"},
-"Pants":{price:3999,img:"photo-1542272604-787c3835535d"},
-"Trouser":{price:3299,img:"photo-1594633312681-425c7b97ccd1"},
-"Jacket":{price:6999,img:"photo-1591047139829-d91aecb6caea"}
+"Shirt":[
+["White Dress Shirt",3499,"photo-1596755094514-f87e34085b2c"],
+["Blue Dress Shirt",3599,"photo-1602810318383-e386cc2a3ccf"],
+["Black Dress Shirt",3699,"photo-1620012253295-c15cc3e65df4"],
+["Check Dress Shirt",3799,"photo-1598033129183-c4f50c736f10"],
+["Sky Blue Shirt",3399,"photo-1621072156002-e2fccdc0b176"],
+["Striped Shirt",3899,"photo-1589310243389-96a5483213a8"]],
+"T-Shirt":[
+["White T-Shirt",1999,"photo-1521572163474-6864f9cf17ab"],
+["Black T-Shirt",2099,"photo-1503341504253-dff4815485f1"],
+["Grey T-Shirt",2199,"photo-1576566588028-4147f3842f27"],
+["Red T-Shirt",2299,"photo-1583743814966-8936f5b7be1a"],
+["Printed T-Shirt",2499,"photo-1618354691373-d851c5c3a990"],
+["Olive T-Shirt",2399,"photo-1622445275576-721325763eda"]],
+"Jacket":[
+["Brown Leather Jacket",8999,"photo-1551028719-00167b16eac5"],
+["Black Jacket",7999,"photo-1591047139829-d91aecb6caea"],
+["Blue Denim Jacket",5999,"photo-1520975954732-35dd22299614"],
+["Winter Jacket",8499,"photo-1544923246-77307dd654cb"],
+["Formal Jacket",9999,"photo-1594938298603-c8148c4dae35"],
+["Casual Jacket",6999,"photo-1608063615781-e15f8c73d114"]],
+"Hoodies":[
+["White Hoodie",3999,"photo-1556821840-3a63f95609a7"],
+["Black Hoodie",4199,"photo-1578681994506-b8f463449011"],
+["Grey Hoodie",3899,"photo-1509942774463-acf339cf87d5"],
+["Brown Hoodie",4399,"photo-1611312449408-fcece27cdbb7"],
+["Printed Hoodie",4599,"photo-1620799140408-edc6dcb6d633"],
+["Casual Hoodie",3799,"photo-1564557287817-3785e38ec1f5"]],
+"Pants":[
+["Blue Jeans Pant",3999,"photo-1542272604-787c3835535d"],
+["Black Pant",3799,"photo-1473966968600-fa801b869a1a"],
+["Brown Trouser",3599,"photo-1594633312681-425c7b97ccd1"],
+["Grey Trouser",3499,"photo-1624378439575-d8705ad7ae80"],
+["Light Blue Jeans",3899,"photo-1517438476312-10d79c077509"],
+["Dark Jeans Pant",4199,"photo-1541099649105-f69ad21f3246"]]
 };
-const folderBox=document.getElementById('folderBox');
-Object.keys(data).forEach(name=>{
- folderBox.innerHTML+=`<div class="folder" onclick="openFolder('${name}')">
- <img src="https://images.unsplash.com/${data[name].img}?w=800">
- <div><h3>${name}</h3><p>6 Products →</p></div></div>`;
+
+let all=[];
+Object.entries(data).forEach(([cat,items])=>items.forEach(x=>all.push({cat,name:x[0],price:x[1],img:x[2]})));
+
+const buttons=document.getElementById('buttons');
+Object.keys(data).forEach((cat,i)=>{
+ buttons.innerHTML+=`<button onclick="showCat('${cat}',this)" class="${i==0?'active':''}">${cat}</button>`;
 });
-function openFolder(name){
- document.getElementById('folders').style.display='none';
- document.getElementById('products').style.display='block';
- document.getElementById('title').innerText=name+' Collection';
- let grid=document.getElementById('grid');grid.innerHTML='';
- for(let i=1;i<=6;i++){
-  let price=data[name].price+(i-1)*200;
-  grid.innerHTML+=`<div class="card" style="animation-delay:${i*.13}s">
-  <img src="https://images.unsplash.com/${data[name].img}?w=800&sig=${i}">
-  <div><h3>${name} ${i}</h3><p class="price">Rs. ${price.toLocaleString()}</p>
-  <a class="order" target="_blank" href="https://wa.me/923019485263?text=Mujhe%20${encodeURIComponent(name+' '+i)}%20order%20karna%20hai">Order On WhatsApp</a></div></div>`;
- }
- window.scrollTo({top:document.getElementById('products').offsetTop-70,behavior:'smooth'});
+
+function showCat(cat,btn){
+ document.querySelectorAll('.buttons button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ document.getElementById('title').innerText=cat+' Collection';
+ document.getElementById('grid').innerHTML=data[cat].map((x,i)=>`
+ <div class="card" style="animation-delay:${i*.12}s">
+ <img src="${img(x[2])}"><div><h3>${x[0]}</h3>
+ <p class="price">Rs. ${x[1].toLocaleString()}</p>
+ <button class="select" onclick="choose('${x[0]}')">Select Product</button>
+ </div></div>`).join('');
 }
-function showFolders(){
- document.getElementById('products').style.display='none';
- document.getElementById('folders').style.display='block';
+
+document.getElementById('track').innerHTML=[...all,...all].map(x=>`
+<div class="star" onclick="choose('${x.name}')"><img src="${img(x.img)}">
+<div>${x.name}<br><b>Rs. ${x.price.toLocaleString()}</b></div></div>`).join('');
+
+const product=document.getElementById('product');
+product.innerHTML=all.map(x=>`<option value="${x.name}" data-price="${x.price}">${x.cat} - ${x.name}</option>`).join('');
+
+function setPrice(){
+ let p=product.options[product.selectedIndex].dataset.price;
+ document.getElementById('price').value='Rs. '+Number(p).toLocaleString();
 }
+function choose(name){
+ product.value=name;setPrice();
+ document.querySelector('.dashboard').scrollIntoView({behavior:'smooth'});
+}
+
+function fill(id,cats){
+ document.getElementById(id).innerHTML=all.filter(x=>cats.includes(x.cat))
+ .map(x=>`<option>${x.name} - Rs. ${x.price.toLocaleString()}</option>`).join('');
+}
+fill('dressTop',['Shirt','T-Shirt']);
+fill('dressBottom',['Pants']);
+fill('dressOuter',['Jacket','Hoodies']);
+
+function dressing(){
+ document.getElementById('dressResult').innerText=
+ 'Your Dressing: '+dressTop.value+' + '+dressBottom.value+' + '+dressOuter.value;
+}
+document.querySelectorAll('.dressing select').forEach(s=>s.onchange=dressing);
+
+function orderNow(){
+ let text=`Assalamualaikum, mera naam ${name.value} hai. Mujhe ${product.value} (${price.value}) order karna hai. Mera mobile: ${mobile.value}. Meri dressing: ${dressResult.innerText}`;
+ window.open('https://wa.me/923019485263?text='+encodeURIComponent(text),'_blank');
+}
+showCat('Shirt',document.querySelector('.buttons button'));
+setPrice();dressing();
 </script>
 </body>
 </html>
